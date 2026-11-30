@@ -22,8 +22,6 @@ use Plenty\Modules\Plugin\DataBase\Contracts\Migrate;
  * run() returns, and only retries it on the next deployment if it throws.
  *
  * A runOnBuild class runs once per class name; renaming forces a fresh run.
- * Observed live: a new or renamed runOnBuild class must be the first entry
- * in plugin.json's runOnBuild list, or it never runs.
  */
 final class CreateQueueTable20260911
 {
