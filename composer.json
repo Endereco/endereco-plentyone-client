@@ -2,7 +2,7 @@
     "name": "endereco/plentyone-client",
     "description": "QA tooling for the EnderecoPlentyOneClient plugin. Not used at runtime - PlentyONE deploys the raw src/ and resources/ files directly, without composer's autoloader.",
     "type": "project",
-    "license": "proprietary",
+    "license": "AGPL-3.0-or-later",
     "require-dev": {
         "dealerdirect/phpcodesniffer-composer-installer": "^1.2",
         "phpcompatibility/php-compatibility": "^10.0@alpha",
