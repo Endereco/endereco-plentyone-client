@@ -1,4 +1,4 @@
-# endereco Adressprüfung
+# Adressprüfung & Adresskorrektur von endereco
 
 Falsche Lieferadressen kosten Arbeit, und zwar immer erst später: beim Erstellen
 des Labels, bei der Retoure, manchmal schon beim Übertragen in das
