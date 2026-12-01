@@ -50,9 +50,6 @@
 
 ### TODO
 
-- Deploy the plugin set twice after installation - only the second
-  deployment makes PlentyONE create the plugin's table and order
-  properties.
 - Enter your API key under the "endereco interface" configuration tab
   and save it.
 - Check that the plugin set is linked to a client - without that link,

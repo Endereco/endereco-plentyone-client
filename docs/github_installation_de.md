@@ -58,10 +58,6 @@ Bestätige die Verwendung von Plugin Build 2 und klicke auf **Bereitstellen**.
 
 ![Plugin Build 2 bestätigen](images/github_install_step_8_de.png)
 
-## 9. Bei der ersten Installation erneut bereitstellen
-
-Wiederhole bei der ersten Installation das Bereitstellen des Plugin-Sets (Schritt 7). So ist sichergestellt, dass alles, was das Plugin benötigt, vollständig in deinem PlentyONE-System angelegt wurde.
-
 ## Plugin aktualisieren
 
 Da das Plugin über den Branch **main** installiert ist, muss für ein Update nichts neu installiert werden. Stelle das Plugin-Set einfach erneut über das Wolken-Symbol bereit (Schritt 7). PlentyONE übernimmt dabei automatisch den aktuellen Stand des Branches **main**.

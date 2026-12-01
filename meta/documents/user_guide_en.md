@@ -55,14 +55,9 @@ You need two things:
 **Here's how to set up the plugin:**
 
 1. Install the plugin in your plugin set and deploy the plugin set.
-2. **Deploy the plugin set a second time.** This isn't a precaution:
-   PlentyONE does not run a plugin's setup steps on the first
-   deployment after installation. Without the second pass, the plugin
-   is missing its table and order properties, and the log shows error
-   messages about a missing table.
-3. Open **Plugins → Plugin Sets**, click your set's name and then the
+2. Open **Plugins → Plugin Sets**, click your set's name and then the
    plugin, where you'll find **Configuration** in the left-hand area.
-4. On the **endereco connection** tab, enter your API key and save.
+3. On the **endereco connection** tab, enter your API key and save.
 
 ![Configuration page of the plugin with the three tabs "endereco connection", "Address validation" and "Order status"](../images/configuration_menu_en.png)
 
