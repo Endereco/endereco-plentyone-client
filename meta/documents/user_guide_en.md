@@ -120,7 +120,11 @@ There are two ways an order enters the plugin's queue:
 * **Automatically, when the order comes in** - controlled
   by the "When should orders be queued for checking?" setting
   ("Address validation" tab). Every new sales order with a delivery
-  address is queued right when it's created.
+  address is queued right when it's created. **Exception:** an order
+  that already comes in with a higher status than the configured
+  "Status: waiting for address check", such as an imported or already
+  released marketplace order, is not queued automatically and keeps
+  its status. You can have such orders checked through a flow.
 * **Through a flow, via the "Queue order for address validation"
   action** - you decide yourself when a check happens, for example
   only after payment is received (see "Advanced use" further below).

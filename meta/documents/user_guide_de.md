@@ -126,7 +126,11 @@ Es gibt zwei Wege, wie ein Auftrag in die Warteschlange des Plugins gelangt:
 * **Automatisch, wenn der Auftrag eingeht** – gesteuert über
   die Einstellung „Wann sollen Aufträge zur Prüfung vorgemerkt werden?" (Tab
   „Adressprüfung"). Jeder neue Verkaufsauftrag mit Lieferadresse wird direkt
-  beim Anlegen vorgemerkt.
+  beim Anlegen vorgemerkt. **Ausnahme:** Kommt ein Auftrag bereits mit einem
+  höheren Status als dem konfigurierten „Status: Warten auf Adressprüfung"
+  herein, etwa ein importierter oder schon freigegebener Marktplatzauftrag,
+  wird er nicht automatisch vorgemerkt und behält seinen Status. Solche
+  Aufträge kannst du über einen Flow prüfen lassen.
 * **Über einen Flow, per Aktion „Auftrag zur Adressprüfung vormerken"** – du
   entscheidest selbst, wann geprüft wird, zum Beispiel erst nach
   Zahlungseingang (siehe „Erweiterte Nutzung" weiter unten). Diese Aktion
