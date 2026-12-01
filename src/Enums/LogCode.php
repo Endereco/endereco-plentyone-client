@@ -39,6 +39,9 @@ final class LogCode
 
     public const ORDER_SKIPPED_NOT_ACCEPTING = 'log.orderSkippedNotAccepting';
 
+    /** OrderCreated only - the order came in above the start status. */
+    public const ORDER_SKIPPED_STATUS_ABOVE_START = 'log.orderSkippedStatusAboveStart';
+
     /** Configured start status does not exist, falling back to OrderStatus::HOLD. */
     public const START_STATUS_MISSING = 'log.startStatusMissing';
 
