@@ -27,7 +27,7 @@ in two stages instead:
 
 1. An order is enqueued for checking and held - the queue itself lives
    in its own database table.
-2. A cronjob works through the queue in batches every five minutes and
+2. A cronjob works through the queue in batches every 15 minutes and
    checks each order individually via the endereco API.
 
 The result lands directly on the order: as tags, as order properties

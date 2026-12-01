@@ -10,9 +10,9 @@ für reibungslosere Abläufe und weniger Retouren.
 Die Adresse deines Kunden im CRM wird dabei nie verändert, korrigiert wird
 ausschließlich die Lieferadresse des Auftrags. Das Anlegen des Auftrags wartet
 nicht auf das Ergebnis der Prüfung – die läuft danach unabhängig im Hintergrund.
-Der Auftrag bleibt dabei nur für einen kurzen Augenblick, in aller Regel
-wenige Minuten, auf seinem Prüfstatus: ein Bruchteil der Zeit, die eine falsch
-adressierte Sendung später kosten würde.
+Der Auftrag bleibt dabei in aller Regel nicht länger als eine Viertelstunde
+auf seinem Prüfstatus: ein Bruchteil der Zeit, die eine falsch adressierte
+Sendung später kosten würde.
 
 ## Funktionsumfang
 
@@ -145,7 +145,7 @@ unabhängig davon, wodurch die Vormerkung ausgelöst wurde.
 Sobald ein Auftrag vorgemerkt ist, läuft die Prüfung identisch weiter – unabhängig
 davon, wie er in die Warteschlange kam:
 
-1. Ein Cronjob arbeitet die Warteschlange automatisch im Fünf-Minuten-Takt ab
+1. Ein Cronjob arbeitet die Warteschlange automatisch im Viertelstunden-Takt ab
    und holt sich dabei bis zu 50 vorgemerkte Aufträge, die er einzeln prüft.
 2. Das Ergebnis landet am Auftrag: Tags, Eigenschaften, ein Kommentar (sofern
    gewünscht) und – wenn nötig und erlaubt – die korrigierte Lieferadresse.
@@ -154,8 +154,8 @@ davon, wie er in die Warteschlange kam:
 3. Der Auftrag bekommt den für dieses Ergebnis konfigurierten Zielstatus.
 
 > **Hinweis:** Die Prüfung läuft also nicht sofort bei Eingang des Auftrags,
-> sondern spätestens innerhalb der nächsten fünf Minuten. Mit bis zu 50 Aufträgen pro 
-> Durchlauf verarbeitet das Plugin bis zu 600 Aufträge pro Stunde, kontrolliert, ohne dein
+> sondern spätestens innerhalb der nächsten 15 Minuten. Mit bis zu 50 Aufträgen pro 
+> Durchlauf verarbeitet das Plugin bis zu 200 Aufträge pro Stunde, kontrolliert, ohne dein
 > System zu überlasten – auch bei einem starken Bestellaufkommen, etwa im
 > Weihnachtsgeschäft, oder wenn auf einen Schlag viele Aufträge importiert
 > werden.

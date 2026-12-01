@@ -10,6 +10,6 @@ namespace EnderecoPlentyOneClient\Enums;
  */
 final class AttemptLimit
 {
-    /** A quarter of an hour at the cron's five-minute cadence. */
+    /** Three quarters of an hour at the cron's 15-minute cadence. */
     public const MAX_ATTEMPTS = 3;
 }

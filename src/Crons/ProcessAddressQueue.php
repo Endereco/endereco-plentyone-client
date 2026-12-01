@@ -14,8 +14,7 @@ use EnderecoPlentyOneClient\Services\QueueIndexReader;
 use Plenty\Modules\Cron\Contracts\CronHandler;
 
 /**
- * Works off the address validation queue on PlentyONE's 5-minute cron
- * raster, the platform's shortest interval.
+ * Works off the address validation queue on PlentyONE's 15-minute cron.
  *
  * Each order runs in its own try/catch, so one bad order does not cost the
  * batch; run() itself is wrapped too, so a batch-query failure ends up in
