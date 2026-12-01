@@ -82,11 +82,9 @@ final class QueueIndexReader
      */
     public function count(string $state): int
     {
-        return count(
-            $this->database->query(QueueEntry::class)
-                ->where(self::COLUMN_STATE, '=', $state)
-                ->get()
-        );
+        return $this->database->query(QueueEntry::class)
+            ->where(self::COLUMN_STATE, '=', $state)
+            ->count();
     }
 
     /**
