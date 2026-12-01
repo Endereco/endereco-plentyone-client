@@ -56,15 +56,10 @@ Du brauchst zweierlei:
 
 1. Installiere das Plugin in deinem Plugin-Set und stelle das Plugin-Set
    neu bereit.
-2. **Stelle das Plugin-Set erneut ein zweites Mal bereit.** Das ist keine
-   Vorsichtsmaßnahme: PlentyONE führt die Einrichtungsschritte eines Plugins
-   bei der ersten Bereitstellung nach der Installation nicht aus. Ohne den
-   zweiten Durchgang fehlen dem Plugin seine Tabelle und Auftragseigenschaften,
-   und im Log stehen Fehlermeldungen über eine fehlende Tabelle.
-3. Öffne **Plugins → Plugin-Sets**, klicke auf den Namen deines Sets und darin
+2. Öffne **Plugins → Plugin-Sets**, klicke auf den Namen deines Sets und darin
    auf das Plugin, hier findest du im linken Bereich den Punkt
    **Konfiguration**.
-4. Trage im Tab **endereco-Schnittstelle** deinen API-Schlüssel ein und
+3. Trage im Tab **endereco-Schnittstelle** deinen API-Schlüssel ein und
    speichere.
 
 ![Konfigurationsseite des Plugins mit den drei Tabs „endereco-Schnittstelle", „Adressprüfung" und „Auftragsstatus"](../images/configuration_menu_de.png)

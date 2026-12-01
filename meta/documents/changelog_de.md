@@ -52,9 +52,6 @@
 
 ### TODO
 
-- Plugin-Set nach der Installation zweimal bereitstellen - erst beim
-  zweiten Durchgang legt PlentyONE die Tabelle und Auftragseigenschaften
-  des Plugins an.
 - Im Konfigurationstab „endereco-Schnittstelle" den eigenen API-Schlüssel
   eintragen und speichern.
 - Prüfen, ob das Plugin-Set mit einem Mandanten verknüpft ist - ohne
