@@ -37,7 +37,7 @@ class EnderecoPlentyOneClientServiceProvider extends ServiceProvider
         $dispatcher->listen(OrderCreated::class, MarkOrderForQueue::class);
 
         // Not configurable - see ProcessAddressQueue.
-        $cronContainer->add(CronContainer::EVERY_FIVE_MINUTES, ProcessAddressQueue::class);
+        $cronContainer->add(CronContainer::EVERY_FIFTEEN_MINUTES, ProcessAddressQueue::class);
 
         // Not configurable - see SweepQueue.
         $cronContainer->add(CronContainer::DAILY, SweepQueue::class);
