@@ -34,7 +34,7 @@ https://github.com/Endereco/endereco-plentyone-client
 
 ## 5. Plugin auswählen
 
-Gehe zurück zu **Plugin hinzufügen** und wähle aus der Liste **endereco Adressprüfung** aus.
+Gehe zurück zu **Plugin hinzufügen** und wähle aus der Liste **Adressprüfung & Adresskorrektur von endereco** aus.
 
 ![Plugin in der Liste auswählen](images/github_install_step_5_de.png)
 
@@ -48,7 +48,7 @@ Wähle unter **Branches** den Branch **main** und klicke auf **Installieren**.
 
 ## 7. Plugin aktivieren und Plugin-Set bereitstellen
 
-Aktiviere in deinem Plugin-Set das Plugin **endereco Adressprüfung** und stelle das Plugin-Set über das Wolken-Symbol bereit.
+Aktiviere in deinem Plugin-Set das Plugin **Adressprüfung & Adresskorrektur von endereco** und stelle das Plugin-Set über das Wolken-Symbol bereit.
 
 ![Plugin aktivieren und Plugin-Set bereitstellen](images/github_install_step_7_de.png)
 
