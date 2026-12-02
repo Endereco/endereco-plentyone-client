@@ -10,8 +10,8 @@ a staff member - for smoother processes and fewer returns.
 Your customer's address in the CRM is never touched - only the order's
 delivery address is corrected. Creating the order never waits for the
 check's result - it runs independently in the background afterwards.
-The order only sits on its check status for a brief moment, usually a
-few minutes: a fraction of the time a wrongly addressed shipment would
+The order usually sits on its check status for no more than a quarter
+of an hour: a fraction of the time a wrongly addressed shipment would
 otherwise cost later.
 
 ## Feature overview
@@ -134,7 +134,7 @@ triggered the queueing.
 Once an order is queued, the check proceeds identically regardless of
 how it got into the queue:
 
-1. A cron job automatically works through the queue every five minutes
+1. A cron job automatically works through the queue every 15 minutes
    and picks up to 50 queued orders, checking each one individually.
 2. The result lands on the order: tags, properties, a comment (if
    enabled), and - when needed and allowed - the corrected delivery
@@ -143,8 +143,8 @@ how it got into the queue:
 3. The order gets the target status configured for that outcome.
 
 > **Note:** So the check does not run immediately when the order comes
-> in, but within the next five minutes at the latest. Processing up to
-> 50 orders per run, the plugin handles up to 600 orders per hour,
+> in, but within the next 15 minutes at the latest. Processing up to
+> 50 orders per run, the plugin handles up to 200 orders per hour,
 > under control, without overloading your system - even during a busy
 > period, such as the Christmas season, or when many orders are
 > imported at once.
