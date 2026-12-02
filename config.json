@@ -57,15 +57,15 @@
                     "label": "Config.enqueueModeLabel",
                     "options": {
                         "tooltip": "Config.enqueueModeTooltip",
-                        "defaultValue": "automatic",
+                        "defaultValue": "manual",
                         "selectBoxValues": [
-                            {
-                                "value": "automatic",
-                                "caption": "Config.enqueueModeAutomatic"
-                            },
                             {
                                 "value": "manual",
                                 "caption": "Config.enqueueModeManual"
+                            },
+                            {
+                                "value": "automatic",
+                                "caption": "Config.enqueueModeAutomatic"
                             }
                         ]
                     }

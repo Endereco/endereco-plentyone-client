@@ -34,16 +34,19 @@ final class PluginSettings
         return $this->enqueueMode() === EnqueueMode::AUTOMATIC;
     }
 
-    /** Falls back to AUTOMATIC when unset - the safer default after install. */
+    /**
+     * Falls back to MANUAL when unset or unknown: without a flow of the
+     * merchant's own, a fresh install leaves orders alone.
+     */
     public function enqueueMode(): string
     {
-        $value = $this->text(SettingKey::ENQUEUE_MODE, EnqueueMode::AUTOMATIC);
+        $value = $this->text(SettingKey::ENQUEUE_MODE, EnqueueMode::MANUAL);
 
-        if ($value === EnqueueMode::MANUAL) {
-            return EnqueueMode::MANUAL;
+        if ($value === EnqueueMode::AUTOMATIC) {
+            return EnqueueMode::AUTOMATIC;
         }
 
-        return EnqueueMode::AUTOMATIC;
+        return EnqueueMode::MANUAL;
     }
 
     /** Falls back to RUNNING when unset. */
