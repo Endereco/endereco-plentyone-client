@@ -45,7 +45,7 @@ final class OrderQueueService
      * just "enqueued" - a finished order must not be picked up again on
      * its own; re-checking one is only for a merchant, via enqueueFromFlow().
      */
-    public function enqueueFromListener(int $orderId): void
+    public function enqueueFromListener(int $orderId, float $startStatusId): void
     {
         if ($this->processingState->alreadyHandled($orderId)) {
             $this->logAlreadyKnown($orderId, LogCode::ORDER_ALREADY_HANDLED);
@@ -53,7 +53,7 @@ final class OrderQueueService
             return;
         }
 
-        $this->enqueue($orderId, false);
+        $this->enqueue($orderId, false, $startStatusId);
     }
 
     /**
@@ -72,7 +72,11 @@ final class OrderQueueService
         $this->enqueue($orderId, $this->processingState->alreadyHandled($orderId));
     }
 
-    private function enqueue(int $orderId, bool $reenqueue): void
+    /**
+     * A caller that already resolved $startStatusId passes it on, so the status
+     * is looked up only once - and a misconfigured one is logged only once.
+     */
+    private function enqueue(int $orderId, bool $reenqueue, ?float $startStatusId = null): void
     {
         // Both callers already ruled out an in-progress order (via alreadyHandled()/
         // isInProgress()). Any existing row is a stale leftover from a failed removal
@@ -83,7 +87,7 @@ final class OrderQueueService
             return;
         }
 
-        $startStatusId = $this->statusResolver->resolveStart($orderId);
+        $startStatusId ??= $this->statusResolver->resolveStart($orderId);
         $before = $this->statusWriter->writeStart($orderId, $startStatusId);
 
         if ($before === null) {
