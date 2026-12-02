@@ -7,9 +7,9 @@ namespace EnderecoPlentyOneClient\Enums;
 /**
  * When an order enters the address validation queue.
  *
- * AUTOMATIC is the default: every new sales order is queued right away. MANUAL hands
- * the decision to the merchant, who will wire a flow action of this plugin
- * into a flow of their own.
+ * MANUAL is the default: the merchant decides by wiring a flow action of this
+ * plugin into a flow of their own. AUTOMATIC queues every new sales order
+ * right away.
  */
 final class EnqueueMode
 {

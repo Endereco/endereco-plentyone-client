@@ -58,6 +58,11 @@ You need two things:
 2. Open **Plugins → Plugin Sets**, click your set's name and then the
    plugin, where you'll find **Configuration** in the left-hand area.
 3. On the **endereco connection** tab, enter your API key and save.
+4. On the **Address validation** tab, decide when orders are checked.
+   The default is *Only through a flow that you set up yourself* - as
+   long as you don't set up a flow, the plugin checks nothing. To have
+   every new order checked, switch to *Right away, when an order comes
+   in* and save.
 
 ![Configuration page of the plugin with the three tabs "endereco connection", "Address validation" and "Order status"](../images/configuration_menu_en.png)
 
@@ -75,7 +80,7 @@ You need two things:
 | Setting | Default | Meaning |
 |---|---|---|
 | **Processing** | Normal | Mutes the plugin without disabling it in the plugin set: with "Draining" or "Stopped" the plugin's flow action stays usable but does nothing - flows using it don't break, unlike with a full disable. "Draining" still works off the queue, "Stopped" freezes both right away. |
-| **When should orders be queued for checking?** | Right away, when an order comes in | Alternatively only through a flow you set up yourself. In both cases the flow action stays usable as well. |
+| **When should orders be queued for checking?** | Only through a flow that you set up yourself | Alternatively right away, when an order comes in. In both cases the flow action stays usable as well. Without a flow of your own, the plugin checks nothing by default. |
 | **Apply minor corrections automatically** | on | Writes unambiguous, minor corrections straight into the delivery address - see the note further below for what counts as "minor". |
 | **Write a result comment on the order** | on | Writes a comment with the result into the order notes after every completed check. |
 | **User id for comments** | 1 | The numeric id of a backend user under whose name the result comment appears on the order. No comment is written without a valid id. A user id with admin rights is recommended. |
@@ -112,7 +117,7 @@ You need two things:
 
 There are two ways an order enters the plugin's queue:
 
-* **Automatically, when the order comes in** - the default, controlled
+* **Automatically, when the order comes in** - controlled
   by the "When should orders be queued for checking?" setting
   ("Address validation" tab). Every new sales order with a delivery
   address is queued right when it's created.
@@ -228,8 +233,8 @@ are typical use cases, but only a slice of what's conceivable with it.
 You only want to check orders that will actually be shipped? Then
 decide the timing yourself.
 
-1. Set **When should orders be queued for checking?** to *Only through
-   a flow that you set up yourself*.
+1. Leave **When should orders be queued for checking?** on *Only
+   through a flow that you set up yourself* (the default).
 2. Open **Automation → Flow Studio**, click the **+** icon and choose
    *Create new flow*.
 

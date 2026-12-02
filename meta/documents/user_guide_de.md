@@ -61,6 +61,11 @@ Du brauchst zweierlei:
    **Konfiguration**.
 3. Trage im Tab **endereco-Schnittstelle** deinen API-Schlüssel ein und
    speichere.
+4. Lege im Tab **Adressprüfung** fest, wann Aufträge geprüft werden. Standard
+   ist *Nur über einen Flow, den du selbst einrichtest* – solange du keinen
+   Flow einrichtest, prüft das Plugin also nichts. Soll jeder neue Auftrag
+   geprüft werden, stelle auf *Sofort, wenn ein Auftrag eingeht* und
+   speichere.
 
 ![Konfigurationsseite des Plugins mit den drei Tabs „endereco-Schnittstelle", „Adressprüfung" und „Auftragsstatus"](../images/configuration_menu_de.png)
 
@@ -79,7 +84,7 @@ Du brauchst zweierlei:
 | Einstellung | Standard | Bedeutung |
 |---|---|---|
 | **Verarbeitung** | Normal | Zum Stummschalten des Plugins, ohne es im Plugin-Set zu deaktivieren: bei „Auslaufen lassen" oder „Komplett anhalten" bleibt die Flow-Aktion des Plugins nutzbar, tut aber nichts – Flows, die sie verwenden, brechen dadurch nicht, anders als bei einer vollständigen Deaktivierung. „Auslaufen lassen" arbeitet die Warteschlange noch ab, „Komplett anhalten" friert beides sofort ein. |
-| **Wann sollen Aufträge zur Prüfung vorgemerkt werden?** | Sofort, wenn ein Auftrag eingeht | Alternativ nur über einen Flow, den du selbst einrichtest. In beiden Fällen bleibt die Flow-Aktion zusätzlich nutzbar. |
+| **Wann sollen Aufträge zur Prüfung vorgemerkt werden?** | Nur über einen Flow, den du selbst einrichtest | Alternativ sofort, wenn ein Auftrag eingeht. In beiden Fällen bleibt die Flow-Aktion zusätzlich nutzbar. Ohne eigenen Flow prüft das Plugin im Standard nichts. |
 | **Kleine Korrekturen automatisch übernehmen** | ein | Trägt eindeutige, kleine Korrekturen direkt in die Lieferadresse ein – siehe Hinweis weiter unten, was als „klein" gilt. |
 | **Ergebnis als Kommentar am Auftrag festhalten** | ein | Schreibt bei jeder abgeschlossenen Prüfung einen Kommentar mit dem Ergebnis in die Auftragsnotizen. |
 | **Benutzer-ID für Kommentare** | 1 | Numerische ID eines Backend-Benutzers, unter dem der Ergebniskommentar am Auftrag erscheint. Ohne gültige ID wird kein Kommentar geschrieben. Eine Benutzer-ID mit Admin Rechten ist empfehlenswert. |
@@ -118,7 +123,7 @@ Du brauchst zweierlei:
 
 Es gibt zwei Wege, wie ein Auftrag in die Warteschlange des Plugins gelangt:
 
-* **Automatisch, wenn der Auftrag eingeht** – der Standardfall, gesteuert über
+* **Automatisch, wenn der Auftrag eingeht** – gesteuert über
   die Einstellung „Wann sollen Aufträge zur Prüfung vorgemerkt werden?" (Tab
   „Adressprüfung"). Jeder neue Verkaufsauftrag mit Lieferadresse wird direkt
   beim Anlegen vorgemerkt.
@@ -235,8 +240,8 @@ damit denkbar ist.
 Du willst nur Aufträge prüfen, die wirklich versendet werden? Dann lege
 den Zeitpunkt selbst fest.
 
-1. Stelle **Wann sollen Aufträge zur Prüfung vorgemerkt werden?** auf
-   *Nur über einen Flow, den du selbst einrichtest*.
+1. Lass **Wann sollen Aufträge zur Prüfung vorgemerkt werden?** auf
+   *Nur über einen Flow, den du selbst einrichtest* stehen (Standard).
 2. Öffne **Automatisierung → Flow Studio**, klicke auf das **+**-Symbol und
    wähle *Neuen Flow erstellen*.
 
