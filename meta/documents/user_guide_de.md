@@ -83,7 +83,7 @@ Du brauchst zweierlei:
 
 | Einstellung | Standard | Bedeutung |
 |---|---|---|
-| **Verarbeitung** | Normal | Zum Stummschalten des Plugins, ohne es im Plugin-Set zu deaktivieren: bei „Auslaufen lassen" oder „Komplett anhalten" bleibt die Flow-Aktion des Plugins nutzbar, tut aber nichts – Flows, die sie verwenden, brechen dadurch nicht, anders als bei einer vollständigen Deaktivierung. „Auslaufen lassen" arbeitet die Warteschlange noch ab, „Komplett anhalten" friert beides sofort ein. |
+| **Verarbeitung** | Normal | Zum Stummschalten des Plugins, ohne es im Plugin-Set zu deaktivieren: bei „Auslaufen lassen" oder „Komplett anhalten" bleibt die Flow-Aktion des Plugins nutzbar, tut aber nichts – Flows, die sie verwenden, brechen dadurch nicht, anders als bei einer vollständigen Deaktivierung. „Auslaufen lassen" prüft die wartenden Aufträge noch fertig, „Komplett anhalten" gibt sie beim nächsten Lauf ungeprüft frei – siehe „Plugin anhalten oder deaktivieren". |
 | **Wann sollen Aufträge zur Prüfung vorgemerkt werden?** | Nur über einen Flow, den du selbst einrichtest | Alternativ sofort, wenn ein Auftrag eingeht. In beiden Fällen bleibt die Flow-Aktion zusätzlich nutzbar. Ohne eigenen Flow prüft das Plugin im Standard nichts. |
 | **Kleine Korrekturen automatisch übernehmen** | ein | Trägt eindeutige, kleine Korrekturen direkt in die Lieferadresse ein – siehe Hinweis weiter unten, was als „klein" gilt. |
 | **Ergebnis als Kommentar am Auftrag festhalten** | ein | Schreibt bei jeder abgeschlossenen Prüfung einen Kommentar mit dem Ergebnis in die Auftragsnotizen. |
@@ -319,6 +319,24 @@ Ab jetzt lässt sich der Flow direkt am Auftrag manuell auslösen.
 ![Der manuelle Auslöser des Flows über das Menü am Auftrag](../images/flow_example_2_step_7_de.png)
 
 ![Der Dialog zum Starten des Flows](../images/flow_example_2_step_8_de.png)
+
+## Plugin anhalten oder deaktivieren
+
+Über die Einstellung **Verarbeitung** (Tab „Adressprüfung") hast du zwei
+Möglichkeiten, das Plugin herunterzufahren. Willst du es im Plugin-Set
+deaktivieren, wähle vorher eine davon und warte, bis kein Auftrag mehr das
+Tag **Pending address validation** trägt.
+
+* **Auslaufen lassen** – es werden keine neuen Aufträge mehr vorgemerkt, die
+  wartenden werden aber noch fertig geprüft. Je nach Länge der
+  Warteschlange kann das mehrere Läufe dauern.
+* **Komplett anhalten** – es werden keine neuen Aufträge mehr vorgemerkt, und
+  die wartenden gibt das Plugin beim nächsten Lauf **ungeprüft** frei: Das
+  Tag **Pending address validation** verschwindet, und der Auftrag bekommt
+  seinen vorherigen Status zurück, sofern ihn niemand inzwischen
+  weiterbewegt hat. Freigegebene Aufträge werden auch nach dem
+  Zurückstellen auf „Normal" nicht nachgeholt – willst du sie prüfen lassen,
+  merke sie über einen Flow neu vor.
 
 ## Abrechnung
 

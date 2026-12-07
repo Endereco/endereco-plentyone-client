@@ -11,6 +11,7 @@ use EnderecoPlentyOneClient\Services\PluginLogger;
 use EnderecoPlentyOneClient\Services\PluginSettings;
 use EnderecoPlentyOneClient\Services\QueueBatch;
 use EnderecoPlentyOneClient\Services\QueueIndexReader;
+use EnderecoPlentyOneClient\Services\QueueRowRelease;
 use Plenty\Modules\Cron\Contracts\CronHandler;
 
 /**
@@ -28,11 +29,15 @@ final class ProcessAddressQueue extends CronHandler
     /** Maximum orders per run. */
     private const BATCH_SIZE = 50;
 
+    /** Upper bound so one run cannot run unbounded while stopped. */
+    private const RELEASE_LIMIT = 500;
+
     public function __construct(
         private QueueBatch $batch,
         private QueueIndexReader $indexReader,
         private OrderCheckService $checkService,
         private PluginSettings $settings,
+        private QueueRowRelease $rowRelease,
         private PluginLogger $logger,
     ) {
     }
@@ -50,7 +55,7 @@ final class ProcessAddressQueue extends CronHandler
     private function run(): void
     {
         if (! $this->settings->processesQueue()) {
-            $this->logger->info(LogCode::QUEUE_STOPPED);
+            $this->releaseAll();
 
             return;
         }
@@ -74,6 +79,20 @@ final class ProcessAddressQueue extends CronHandler
         if ($this->indexReader->count(ProcessState::ENQUEUED) === 0) {
             $this->logger->info(LogCode::QUEUE_EMPTY);
         }
+    }
+
+    private function releaseAll(): void
+    {
+        $orderIds = $this->batch->pending(self::RELEASE_LIMIT);
+
+        foreach ($orderIds as $orderId) {
+            $this->rowRelease->release($orderId);
+            $this->logger->info(LogCode::QUEUE_ENTRY_RELEASED_STOPPED, [], $orderId);
+        }
+
+        $this->logger->info(LogCode::QUEUE_STOPPED, [
+            'orders released' => count($orderIds),
+        ]);
     }
 
     private function checkOne(int $orderId): void
