@@ -79,7 +79,7 @@ You need two things:
 
 | Setting | Default | Meaning |
 |---|---|---|
-| **Processing** | Normal | Mutes the plugin without disabling it in the plugin set: with "Draining" or "Stopped" the plugin's flow action stays usable but does nothing - flows using it don't break, unlike with a full disable. "Draining" still works off the queue, "Stopped" freezes both right away. |
+| **Processing** | Normal | Mutes the plugin without disabling it in the plugin set: with "Draining" or "Stopped" the plugin's flow action stays usable but does nothing - flows using it don't break, unlike with a full disable. "Draining" still finishes checking the waiting orders, "Stopped" releases them unchecked on the next run - see "Stopping or disabling the plugin". |
 | **When should orders be queued for checking?** | Only through a flow that you set up yourself | Alternatively right away, when an order comes in. In both cases the flow action stays usable as well. Without a flow of your own, the plugin checks nothing by default. |
 | **Apply minor corrections automatically** | on | Writes unambiguous, minor corrections straight into the delivery address - see the note further below for what counts as "minor". |
 | **Write a result comment on the order** | on | Writes a comment with the result into the order notes after every completed check. |
@@ -312,6 +312,23 @@ From now on, the flow can be triggered manually directly on the order.
 ![The flow's manual trigger via the menu on the order](../images/flow_example_2_step_7_en.png)
 
 ![The dialog for starting the flow](../images/flow_example_2_step_8_en.png)
+
+## Stopping or disabling the plugin
+
+The **Processing** setting ("Address validation" tab) gives you two ways
+to shut the plugin down. If you want to disable it in the plugin set,
+pick one of them first and wait until no order carries the **Pending
+address validation** tag anymore.
+
+* **Draining** - no new orders are queued, but the waiting ones are
+  still checked. Depending on the length of the queue, this can take
+  several runs.
+* **Stopped** - no new orders are queued, and the plugin releases the
+  waiting ones **unchecked** on the next run: the **Pending address
+  validation** tag is removed, and the order gets its previous status
+  back unless someone has moved it on in the meantime. Released orders
+  are not picked up again once you switch back to "Normal" - to have
+  them checked, queue them again through a flow.
 
 ## Billing
 

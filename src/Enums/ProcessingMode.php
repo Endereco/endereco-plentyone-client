@@ -13,6 +13,6 @@ final class ProcessingMode
     /** No new orders queued; the queue keeps being worked through. */
     public const DRAINING = 'draining';
 
-    /** Nothing is queued, nothing is processed - a full freeze. */
+    /** Nothing is queued or checked; waiting orders are released unchecked. */
     public const STOPPED = 'stopped';
 }

@@ -127,6 +127,9 @@ final class LogCode
 
     public const QUEUE_ENTRY_MOVE_FAILED = 'log.queueEntryMoveFailed';
 
+    /** Processing is stopped - the order was released unchecked. */
+    public const QUEUE_ENTRY_RELEASED_STOPPED = 'log.queueEntryReleasedStopped';
+
     // --- sweeping for orphaned queue rows ---------------------------------------
 
     /** Row removed for sitting in the queue too long, regardless of state. */
