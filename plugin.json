@@ -21,6 +21,7 @@
     "serviceProvider"   :   "EnderecoPlentyOneClient\\Providers\\EnderecoPlentyOneClientServiceProvider",
     "runOnBuild"        :   [
         "EnderecoPlentyOneClient\\Migrations\\CreateQueueTable20260911",
-        "EnderecoPlentyOneClient\\Migrations\\CreateEnderecoPropertyTypes20260902"
+        "EnderecoPlentyOneClient\\Migrations\\CreateEnderecoPropertyTypes20260902",
+        "EnderecoPlentyOneClient\\Migrations\\ProbeTranslationsInMigration20261208c"
     ]
 }
