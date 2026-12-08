@@ -119,6 +119,9 @@ final class LogCode
 
     public const QUEUE_RUN_FAILED = 'log.queueRunFailed';
 
+    /** Another run still holds the lock - see QueueRunLock. */
+    public const QUEUE_RUN_LOCKED = 'log.queueRunLocked';
+
     public const QUEUE_ENTRY_STALE = 'log.queueEntryStale';
 
     public const QUEUE_ENTRY_REMOVE_FAILED = 'log.queueEntryRemoveFailed';
