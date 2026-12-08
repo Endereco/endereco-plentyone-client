@@ -45,7 +45,14 @@ final class ProcessAddressQueue extends CronHandler
     /** handle() is the method PlentyONE calls on a cron handler. */
     public function handle(): void
     {
+        // TEST1: an overlapping start would log HandleEntered during the sleep
+        $this->logger->report('log.test1HandleEntered', ['time' => date('H:i:s')]);
+
         try {
+            $this->logger->report('log.test1SleepStart', ['time' => date('H:i:s')]);
+            sleep(1200);
+            $this->logger->report('log.test1SleepEnd', ['time' => date('H:i:s')]);
+
             $this->run();
         } catch (\Throwable $exception) {
             $this->logger->exception(LogCode::QUEUE_RUN_FAILED, $exception);
