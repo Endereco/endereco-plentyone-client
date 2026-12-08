@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace EnderecoPlentyOneClient\Providers;
 
+use EnderecoPlentyOneClient\Crons\LockTestProbe;
 use EnderecoPlentyOneClient\Crons\ProcessAddressQueue;
 use EnderecoPlentyOneClient\Crons\SweepQueue;
 use EnderecoPlentyOneClient\Enums\Procedure;
@@ -38,6 +39,8 @@ class EnderecoPlentyOneClientServiceProvider extends ServiceProvider
 
         // Not configurable - see ProcessAddressQueue.
         $cronContainer->add(CronContainer::EVERY_FIFTEEN_MINUTES, ProcessAddressQueue::class);
+        // TEST3: hourly, so each abandoned lock can expire before the probe takes it again
+        $cronContainer->add(CronContainer::HOURLY, LockTestProbe::class);
 
         // Not configurable - see SweepQueue.
         $cronContainer->add(CronContainer::DAILY, SweepQueue::class);
