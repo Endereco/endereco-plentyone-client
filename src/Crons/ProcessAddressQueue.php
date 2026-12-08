@@ -12,6 +12,7 @@ use EnderecoPlentyOneClient\Services\PluginSettings;
 use EnderecoPlentyOneClient\Services\QueueBatch;
 use EnderecoPlentyOneClient\Services\QueueIndexReader;
 use EnderecoPlentyOneClient\Services\QueueRowRelease;
+use EnderecoPlentyOneClient\Services\QueueRunLock;
 use Plenty\Modules\Cron\Contracts\CronHandler;
 
 /**
@@ -20,6 +21,9 @@ use Plenty\Modules\Cron\Contracts\CronHandler;
  * Each order runs in its own try/catch, so one bad order does not cost the
  * batch; run() itself is wrapped too, so a batch-query failure ends up in
  * the log instead of a silent cron death.
+ *
+ * Only one run works at a time (QueueRunLock); a run that finds the lock
+ * taken leaves the queue untouched for the next one.
  *
  * Respects PluginSettings::processesQueue() - see there for what STOPPED
  * and DRAINING mean for this cron.
@@ -38,6 +42,7 @@ final class ProcessAddressQueue extends CronHandler
         private OrderCheckService $checkService,
         private PluginSettings $settings,
         private QueueRowRelease $rowRelease,
+        private QueueRunLock $lock,
         private PluginLogger $logger,
     ) {
     }
@@ -46,7 +51,17 @@ final class ProcessAddressQueue extends CronHandler
     public function handle(): void
     {
         try {
-            $this->run();
+            if (! $this->lock->acquire()) {
+                $this->logger->warning(LogCode::QUEUE_RUN_LOCKED);
+
+                return;
+            }
+
+            try {
+                $this->run();
+            } finally {
+                $this->lock->release();
+            }
         } catch (\Throwable $exception) {
             $this->logger->exception(LogCode::QUEUE_RUN_FAILED, $exception);
         }
