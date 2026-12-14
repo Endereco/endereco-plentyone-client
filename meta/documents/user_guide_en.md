@@ -166,7 +166,7 @@ how it got into the queue:
 | Unambiguous correction, applied | **Address valid** + **Address corrected** | corrected | previous status |
 | Correction exists, not applied (checkbox off, correction not unambiguous enough, or several possible addresses found) | **Address has issues** | unchanged | previous status |
 | No meaningful correction possible | **Address has issues** | unchanged | previous status |
-| Address check given up, all attempts used | **Failed address validation** | unchanged | previous status |
+| Address check given up, all attempts used | **Failed address validation** | unchanged | previous status (same as *no address found*) |
 
 > **Note:** PlentyONE always displays tags in English regardless of the
 > backend's language, even though the plugin also ships German
