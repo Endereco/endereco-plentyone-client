@@ -47,11 +47,6 @@ You need two things:
    makes sense here. Without this link, no plugin code runs at all -
    neither the cron job nor the reaction to new orders.
 
-> **Attention:** If nothing happens after installation, first check
-> under **Plugins → Plugin Set Overview** whether your plugin set is
-> linked to a client. That's the most common cause, and it doesn't show
-> up in any error message.
-
 **Here's how to set up the plugin:**
 
 1. Install the plugin in your plugin set and deploy the plugin set.
@@ -65,6 +60,66 @@ You need two things:
    in* and save.
 
 ![Configuration page of the plugin with the three tabs "endereco connection", "Address validation" and "Order status"](../images/configuration_menu_en.png)
+
+## Important: avoiding common mistakes
+
+> Here you'll find typical pitfalls - each with its cause and how to avoid
+> it. Please read this section before you put the plugin into operation,
+> and check here first whenever the plugin behaves differently than
+> expected.
+>
+> ### Nothing gets checked at all
+>
+> * Check under **Plugins → Plugin Set Overview** whether your plugin set
+>   is linked to a client. Without this link, no plugin code runs, and no
+>   error message points to it.
+> * If **When should orders be queued for checking?** is on the default
+>   *Only through a flow that you set up yourself*, the plugin only starts
+>   checking once you've set up such a flow.
+>
+> ### Some orders are not checked automatically
+>
+> Only applies if **When should orders be queued for checking?** is set
+> to *Right away, when an order comes in*: if an order already comes in
+> with a higher status than "Status: waiting for address check", such as
+> an imported or already released marketplace order, the plugin doesn't
+> queue it and leaves its status unchanged. You can have such orders
+> checked through a flow.
+>
+> ### An order doesn't get the configured target status
+>
+> There are two possible causes:
+>
+> * **The entered status id doesn't exist on your system.** The plugin
+>   then restores the previous status instead. Check the status ids on the
+>   "Order status" tab.
+> * **The order was moved while it was waiting for the check** - by hand,
+>   by a flow, or by another plugin. The plugin only sets the target
+>   status as long as the order is still on "Status: waiting for address
+>   check". It deliberately leaves an order that has been moved on in the
+>   meantime on its status, so as not to undo that change. The order is
+>   still checked, and the log says "Order status left unchanged".
+>
+> **Attention:** If several flows, plugins, or other automations react to
+> the same event, such as an order being created or reaching a particular
+> status, the result is unpredictable: which one acts first can differ
+> from order to order.
+>
+> ### Beware of loops with flows
+>
+> **Rule of thumb: If an order status triggers your address check flow,
+> that status must not appear anywhere in the plugin configuration - and
+> no target status may be set to "0".**
+>
+> If the plugin sets exactly the status that triggers your flow after the
+> check, the order is queued again right away and checked again -
+> endlessly. This also applies to "0": "0" means "previous status", and
+> with a flow like that, the previous status is exactly the status that
+> triggered it.
+>
+> The safest way is not to trigger the check through an order status at
+> all, but through an event such as "fully paid" - see the example "Only
+> check after payment is received" further below.
 
 ## Plugin configuration
 
@@ -149,7 +204,9 @@ how it got into the queue:
    enabled), and - when needed and allowed - the corrected delivery
    address. If the address could not be corrected, e.g. because of a
    missing house number, that is also noted in the order notes.
-3. The order gets the target status configured for that outcome.
+3. The order gets the target status configured for that outcome -
+   provided it is still on "Status: waiting for address check" (see
+   "Important: avoiding common mistakes").
 
 > **Note:** So the check does not run immediately when the order comes
 > in, but within the next 15 minutes at the latest. Processing up to
@@ -231,6 +288,9 @@ The flow integration is deliberately kept open - the **Queue order for
 address validation** action can be combined with any trigger and any
 other action Plenty Flow otherwise offers. The following two examples
 are typical use cases, but only a slice of what's conceivable with it.
+
+> **Attention:** Before you set up a flow of your own, read "Beware of
+> loops with flows" in the section "Important: avoiding common mistakes".
 
 ### Example: only check after payment is received
 
