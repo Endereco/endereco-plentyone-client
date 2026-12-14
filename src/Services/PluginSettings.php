@@ -118,20 +118,18 @@ final class PluginSettings
      * order's previous status. Existence as a real status is checked in
      * StatusResolver::resolveTarget(), not here.
      *
-     * GAVE_UP is not configurable - always restores the previous status.
+     * GAVE_UP deliberately has no setting of its own and shares NOT_FOUND's;
+     * always restoring instead would loop a flow triggered by that status.
      */
     public function targetStatus(string $case): ?float
     {
-        if ($case === TargetStatusCase::GAVE_UP) {
-            return null;
-        }
-
         $key = match ($case) {
             TargetStatusCase::CORRECT => SettingKey::TARGET_STATUS_CORRECT,
             TargetStatusCase::MINOR_CORRECTION => SettingKey::TARGET_STATUS_MINOR_CORRECTION,
             TargetStatusCase::SUGGESTION_AVAILABLE,
             TargetStatusCase::MULTIPLE_VARIANTS => SettingKey::TARGET_STATUS_SUGGESTION_AVAILABLE,
-            TargetStatusCase::NOT_FOUND => SettingKey::TARGET_STATUS_NOT_FOUND,
+            TargetStatusCase::NOT_FOUND,
+            TargetStatusCase::GAVE_UP => SettingKey::TARGET_STATUS_NOT_FOUND,
         };
 
         $value = $this->decimal($key, '0');
