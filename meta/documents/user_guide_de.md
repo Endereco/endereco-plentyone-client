@@ -47,11 +47,6 @@ Du brauchst zweierlei:
    hier meist der Standard Mandant. Ohne diese Verknüpfung läuft kein
    Plugin-Code – weder der Cronjob noch die Reaktion auf neue Aufträge.
 
-> **Achtung:** Wenn nach der Installation nichts passiert, prüfe zuerst
-> unter **Plugins → Plugin-Set-Übersicht**, ob dein Plugin-Set mit einem
-> Mandanten verknüpft ist. Das ist die häufigste Ursache und in keiner
-> Fehlermeldung zu sehen.
-
 **So richtest du das Plugin ein:**
 
 1. Installiere das Plugin in deinem Plugin-Set und stelle das Plugin-Set
@@ -68,6 +63,66 @@ Du brauchst zweierlei:
    speichere.
 
 ![Konfigurationsseite des Plugins mit den drei Tabs „endereco-Schnittstelle", „Adressprüfung" und „Auftragsstatus"](../images/configuration_menu_de.png)
+
+## Wichtig: häufige Fehler vermeiden
+
+> Hier findest du typische Stolperfallen – jeweils mit Ursache und Abhilfe.
+> Lies diesen Abschnitt bitte, bevor du das Plugin in Betrieb nimmst, und
+> schau hier zuerst nach, wenn sich das Plugin anders verhält als erwartet.
+>
+> ### Es wird gar nichts geprüft
+>
+> * Prüfe unter **Plugins → Plugin-Set-Übersicht**, ob dein Plugin-Set mit
+>   einem Mandanten verknüpft ist. Ohne diese Verknüpfung läuft kein
+>   Plugin-Code, und keine Fehlermeldung weist darauf hin.
+> * Steht **Wann sollen Aufträge zur Prüfung vorgemerkt werden?** auf dem
+>   Standard *Nur über einen Flow, den du selbst einrichtest*, prüft das
+>   Plugin erst, sobald du einen solchen Flow eingerichtet hast.
+>
+> ### Einzelne Aufträge werden nicht automatisch geprüft
+>
+> Gilt nur, wenn **Wann sollen Aufträge zur Prüfung vorgemerkt werden?** auf
+> *Sofort, wenn ein Auftrag eingeht* steht: Kommt ein Auftrag bereits mit
+> einem höheren Status als „Status: Warten auf Adressprüfung" herein, etwa
+> ein importierter oder schon freigegebener Marktplatzauftrag, merkt das
+> Plugin ihn nicht vor und lässt seinen Status unverändert. Solche Aufträge
+> kannst du über einen Flow prüfen lassen.
+>
+> ### Ein Auftrag bekommt nicht den konfigurierten Zielstatus
+>
+> Dafür gibt es zwei mögliche Ursachen:
+>
+> * **Die eingetragene Status-ID gibt es auf deinem System nicht.** Das Plugin
+>   stellt dann den vorherigen Status wieder her. Prüfe die Status-IDs im Tab
+>   „Auftragsstatus".
+> * **Der Auftrag wurde verschoben, während er auf die Prüfung wartete** – von
+>   Hand, durch einen Flow oder durch ein anderes Plugin. Das Plugin setzt den
+>   Zielstatus nur, solange der Auftrag noch auf „Status: Warten auf
+>   Adressprüfung" steht. Einen inzwischen weiterbewegten Auftrag lässt es
+>   bewusst auf seinem Status, um die Änderung nicht rückgängig zu machen.
+>   Geprüft wird er trotzdem, und im Log steht „Auftragsstatus unverändert
+>   gelassen".
+>
+> **Achtung:** Reagieren mehrere Flows, Plugins oder andere Automatisierungen
+> auf dasselbe Ereignis, etwa auf das Anlegen eines Auftrags oder das
+> Erreichen eines bestimmten Status, ist das Ergebnis nicht vorhersehbar:
+> Welche zuerst greift, kann sich von Auftrag zu Auftrag unterscheiden.
+>
+> ### Vorsicht vor Schleifen bei Flows
+>
+> **Faustregel: Löst ein Auftragsstatus deinen Flow zur Adressprüfung aus,
+> darf dieser Status in der Plugin-Konfiguration nirgends auftauchen – und
+> kein Zielstatus darf auf „0" stehen.**
+>
+> Setzt das Plugin nach der Prüfung genau den Status, der deinen Flow
+> auslöst, wird der Auftrag sofort wieder vorgemerkt und erneut geprüft –
+> endlos. Das gilt auch für „0": „0" bedeutet „vorheriger Status", und der
+> vorherige Status ist bei einem solchen Flow genau der Status, der ihn
+> ausgelöst hat.
+>
+> Am sichersten löst du die Prüfung gar nicht über einen Auftragsstatus aus,
+> sondern über ein Ereignis wie „vollständig bezahlt" – siehe das Beispiel
+> „Prüfung erst nach Zahlungseingang" weiter unten.
 
 ## Plugin-Konfiguration
 
@@ -155,7 +210,9 @@ davon, wie er in die Warteschlange kam:
    gewünscht) und – wenn nötig und erlaubt – die korrigierte Lieferadresse.
    Konnte die Adresse bei z. B. fehlender Hausnummer nicht korrigiert werden,
    so wird dies ebenfalls in den Auftragsnotizen vermerkt.
-3. Der Auftrag bekommt den für dieses Ergebnis konfigurierten Zielstatus.
+3. Der Auftrag bekommt den für dieses Ergebnis konfigurierten Zielstatus –
+   sofern er noch auf dem Status „Warten auf Adressprüfung" steht (siehe
+   „Wichtig: häufige Fehler vermeiden").
 
 > **Hinweis:** Die Prüfung läuft also nicht sofort bei Eingang des Auftrags,
 > sondern spätestens innerhalb der nächsten 15 Minuten. Mit bis zu 50 Aufträgen pro 
@@ -238,6 +295,9 @@ Adressprüfung vormerken** lässt sich mit jedem Auslöser und jeder anderen
 Aktion kombinieren, die Plenty Flow sonst noch bietet. Die folgenden zwei
 Beispiele sind typische Anwendungsfälle, aber nur ein Ausschnitt dessen, was
 damit denkbar ist.
+
+> **Achtung:** Bevor du einen eigenen Flow einrichtest, lies „Vorsicht vor
+> Schleifen bei Flows" im Abschnitt „Wichtig: häufige Fehler vermeiden".
 
 ### Beispiel: Prüfung erst nach Zahlungseingang
 
