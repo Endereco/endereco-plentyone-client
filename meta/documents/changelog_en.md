@@ -1,5 +1,52 @@
 # Release Notes for EnderecoPlentyOneClient
 
+## v1.1.0 (2026-12-15)
+
+### Added
+
+- The user guide has a new, prominent section "Important: avoiding
+  common mistakes" with typical pitfalls and a rule of thumb for flows
+  triggered by an order status.
+
+### Changed
+
+- New installations only check orders through a flow by default: "When
+  should orders be queued for checking?" is now set to "Only through a
+  flow that you set up yourself". Existing installations keep their saved
+  setting.
+- With "Right away, when an order comes in", the plugin no longer queues
+  orders that already come in with a higher status than the waiting
+  status, and leaves their status unchanged. You can have such orders
+  checked through a flow.
+- "Stopped" no longer pauses the queue, but releases waiting orders
+  unchecked on the next run. They get their previous status back if they
+  are still on the waiting status. So that no order is left on the
+  waiting status when you disable the plugin, first choose "Draining" or
+  "Stopped" and wait until no order carries the "Pending address
+  validation" tag anymore.
+- The queue is processed every 15 instead of every 5 minutes, with up to
+  200 instead of 600 orders per hour.
+- Queue runs are safeguarded against overlapping: only one run works off
+  the queue at a time, so no order is checked twice.
+
+### Fixed
+
+- If a check fails in all of its attempts, e.g. because the API key is
+  missing or wrong, the order now gets the target status for "no address
+  found" instead of always returning to its previous status.
+- If a setup step fails during deployment, it is retried on the next
+  deployment.
+- Name, marketplace texts and license (AGPL-3.0-or-later) are now stated
+  consistently in all plugin files.
+
+### TODO
+
+- Deploy the plugin set after the update.
+- If an order status triggers a flow with the action "Queue order for
+  address validation" in your system, check your configuration against
+  the rule of thumb in the user guide (section "Important: avoiding common
+  mistakes").
+
 ## v1.0.1 (2026-11-11)
 
 ### Changed

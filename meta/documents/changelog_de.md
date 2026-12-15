@@ -1,5 +1,54 @@
 # Release Notes für EnderecoPlentyOneClient
 
+## v1.1.0 (2026-12-15)
+
+### Added
+
+- Das Handbuch hat einen neuen, hervorgehobenen Abschnitt „Wichtig:
+  häufige Fehler vermeiden" mit typischen Stolperfallen und einer
+  Faustregel für Flows, die durch einen Auftragsstatus ausgelöst werden.
+
+### Changed
+
+- Neue Installationen prüfen standardmäßig nur noch über einen Flow:
+  „Wann sollen Aufträge zur Prüfung vorgemerkt werden?" steht jetzt auf
+  „Nur über einen Flow, den du selbst einrichtest". Bestehende
+  Installationen behalten ihre gespeicherte Einstellung.
+- Bei „Sofort, wenn ein Auftrag eingeht" merkt das Plugin Aufträge, die
+  bereits mit einem höheren Status als dem Wartestatus hereinkommen, nicht
+  mehr vor und lässt ihren Status unverändert. Solche Aufträge kannst du
+  über einen Flow prüfen lassen.
+- „Komplett anhalten" pausiert die Warteschlange nicht mehr, sondern gibt
+  wartende Aufträge beim nächsten Lauf ungeprüft frei. Sie bekommen ihren
+  vorherigen Status zurück, sofern sie noch auf dem Wartestatus stehen.
+  Damit beim Deaktivieren des Plugins kein Auftrag auf dem Wartestatus
+  hängen bleibt, vorher „Auslaufen lassen" oder „Komplett anhalten"
+  wählen und warten, bis kein Auftrag mehr den Tag „Pending address
+  validation" trägt.
+- Die Warteschlange wird alle 15 statt alle 5 Minuten abgearbeitet, mit
+  bis zu 200 statt 600 Aufträgen pro Stunde.
+- Läufe der Warteschlange sind gegen Überschneidungen abgesichert: Es
+  arbeitet immer nur ein Lauf gleichzeitig die Warteschlange ab, damit
+  kein Auftrag doppelt geprüft wird.
+
+### Fixed
+
+- Scheitert eine Prüfung in allen Versuchen, etwa weil kein oder ein
+  falscher API-Schlüssel eingetragen ist, bekommt der Auftrag jetzt den
+  Zielstatus von „keine Adresse gefunden", statt immer auf seinen
+  vorherigen Status zurückzugehen.
+- Schlägt ein Einrichtungsschritt beim Bereitstellen fehl, wird er beim
+  nächsten Bereitstellen wiederholt.
+- Name, Marketplace-Texte und Lizenz (AGPL-3.0-or-later) sind jetzt in
+  allen Plugin-Dateien einheitlich angegeben.
+
+### TODO
+
+- Plugin-Set nach dem Update bereitstellen.
+- Löst bei dir ein Auftragsstatus einen Flow mit der Aktion „Auftrag zur
+  Adressprüfung vormerken" aus, prüfe deine Konfiguration anhand der
+  Faustregel im Handbuch (Abschnitt „Wichtig: häufige Fehler vermeiden").
+
 ## v1.0.1 (2026-11-11)
 
 ### Changed

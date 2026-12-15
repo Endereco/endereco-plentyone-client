@@ -6,7 +6,7 @@
     },
     "namespace"         :   "EnderecoPlentyOneClient",
     "type"              :   "integration",
-    "version"           :   "1.0.1",
+    "version"           :   "1.1.0",
     "pluginIcon"        :   "icon_plugin_xs.png",
     "shortDescription"  :   {
         "de": "Das Plugin prüft weltweit Lieferadressen neuer Aufträge auf Adressfehler, korrigiert eindeutige Adressfehler automatisch und markiert Aufträge mit fehlerhaften Adressen per Tag und Kommentar",
